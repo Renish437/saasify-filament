@@ -41,6 +41,7 @@ class SaasifyServiceProvider extends ServiceProvider
             __DIR__.'/../database/migrations/2026_11_16_000001_create_exports_table.php' => database_path('migrations/2026_11_16_000001_create_exports_table.php'),
             __DIR__.'/../database/migrations/2026_11_16_000002_create_imports_table.php' => database_path('migrations/2026_11_16_000002_create_imports_table.php'),
             __DIR__.'/../database/migrations/2026_11_16_000003_create_failed_import_rows_table.php' => database_path('migrations/2026_11_16_000003_create_failed_import_rows_table.php'),
+            __DIR__.'/../database/migrations/2026_12_12_172615_create_notifications_table.php' => database_path('migrations/2026_12_12_172615_create_notifications_table.php'),
         ];
 
         $this->publishesMigrations($migrations, 'saasify-theme-migrations');

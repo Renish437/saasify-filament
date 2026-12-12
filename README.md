@@ -98,8 +98,8 @@ There is no Node or Vite build in this package. CSS is plain CSS registered with
 
 | Tag | Command | What it publishes | When you need it |
 | --- | --- | --- | --- |
-| `saasify-migrations` | `php artisan vendor:publish --tag=saasify-migrations` | All 5 migration files below into `database/migrations/` | Recommended for most installs. Use for `->customizer()` preferences and `->dataTransfer()` import/export. |
-| `saasify-theme-migrations` | `php artisan vendor:publish --tag=saasify-theme-migrations` | Same 5 migration files | Older alias. The provider registers the same files under both tags. Use one tag only, never both. |
+| `saasify-migrations` | `php artisan vendor:publish --tag=saasify-migrations` | All 6 migration files below into `database/migrations/` | Recommended for most installs. Use for `->customizer()` preferences and `->dataTransfer()` import/export. |
+| `saasify-theme-migrations` | `php artisan vendor:publish --tag=saasify-theme-migrations` | Same 6 migration files | Older alias. The provider registers the same files under both tags. Use one tag only, never both. |
 
 After publishing, run the migrations:
 
@@ -117,6 +117,7 @@ Files published (in order):
 | `2026_11_16_000001_create_exports_table.php` | `exports` — export job history. |
 | `2026_11_16_000002_create_imports_table.php` | `imports` — import job history. |
 | `2026_11_16_000003_create_failed_import_rows_table.php` | `failed_import_rows` — rows that failed during import. |
+| `2026_12_12_172615_create_notifications_table.php` | `notifications` — database notifications (same schema as Laravel's `notifications:table`). Filament queries this table on every panel page. Guarded: skips creation if the table already exists, so apps with their own notifications migration stay safe. |
 
 Notes:
 
@@ -390,6 +391,8 @@ Saasify is in the `0.x` series. Minor releases may change public APIs; patch rel
 | Black line on the left side of buttons | `resources/css/customization.css` removes the stray start border and ring shadow on `.fi-btn` and `.fi-ac-btn-action` inside `.saasify-root`. Publish assets with `filament:assets` so your app gets the fix, then hard-refresh. |
 | Customizer menu is missing | Add `->customizer()`, publish and run the preferences migration, and allow the user with the customizer closure if you passed one. |
 | Import/Export buttons missing on a resource | Enable `->dataTransfer()`, run the migrations, and enable that resource on the data transfer settings page. Buttons inject automatically; do not add them per resource. |
+| Error: `no such table: exports` (or `imports`) on Export/Import click | The migration files are published but not run yet. Run `php artisan vendor:publish --tag=saasify-migrations` then `php artisan migrate`. Publishing alone does not create tables. Newer builds hide the buttons until the tables exist. |
+| Error: `no such table: notifications` on panel pages | Publish and run the migrations (`--tag=saasify-migrations`, then `migrate`). The notifications migration is guarded and will not overwrite an existing table. If you already have your own notifications migration, publish without running it is also fine — the guard makes it a no-op. |
 | Imported rows not visible | Wait for the queued import to finish; the table refreshes itself. Check the imports list, then hard-refresh (Ctrl+F5). |
 | Studio page is missing | Add `->gallery(...)` with a closure that returns `true` for the signed-in user. The studio is off by default. |
 | You use a Vite theme already | Follow the [custom-theme setup](https://github.com/Renish437/saasify-filament/blob/main/docs/installation.md#existing-vite-themes), and still run `filament:assets` for this package. |

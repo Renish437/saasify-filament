@@ -10,6 +10,7 @@ use Filament\Actions\Imports\Models\Import;
 use Filament\Facades\Filament;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use Renish437\Saasify\SaasifyPlugin;
 use Renish437\Saasify\Support\DataTransfer\ClassFactory;
 use Renish437\Saasify\Support\DataTransfer\ResourceInspector;
@@ -110,6 +111,13 @@ class TableDataActions
         $header = [];
         $bulk = [];
 
+        // When the migration tables are missing (package installed but
+        // `vendor:publish` + `migrate` not run yet), hide the buttons instead
+        // of crashing on click with "no such table: exports/imports".
+        if (! static::tablesReady()) {
+            return $empty;
+        }
+
         try {
             $import = static::importAction($definition);
             $export = static::exportAction($definition);
@@ -136,6 +144,21 @@ class TableDataActions
         }
 
         return ['header' => $header, 'bulk' => $bulk];
+    }
+
+    /**
+     * Filament's Export/Import actions write to the `exports` / `imports`
+     * tables on click, so the buttons only make sense after those migrations
+     * have run. The package settings tables are read defensively already;
+     * the core Filament writes are not.
+     */
+    protected static function tablesReady(): bool
+    {
+        try {
+            return Schema::hasTable('exports') && Schema::hasTable('imports');
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     /** @param array<string, mixed>|null $definition */
