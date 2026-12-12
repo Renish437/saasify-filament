@@ -1,0 +1,27 @@
+/vendor/
+composer.lock
+
+# Composer cache and temp downloads
+composer.phar
+
+# Test and analysis caches
+.phpunit.cache/
+.phpunit.result.cache
+.phpstan/
+phpstan-baseline.neon
+.php-cs-fixer.cache
+
+# Laravel and tooling local files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.log
+node_modules/
+public/hot
+storage/*.key
+
+# Pint (if a local config is added later, keep the cache out)
+.pint.cache
