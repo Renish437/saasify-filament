@@ -1,0 +1,49 @@
+{
+    "name": "renish437/saasify-filament",
+    "description": "Saasify for Filament 5 — a polished light and dark admin theme with a full-height shell, inset workspace, personal appearance customizer, split auth pages, component studio, and import/export data transfer tools for Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/Renish437/saasify-filament",
+    "keywords": ["filament", "filament-plugin", "laravel", "livewire", "theme", "dark-mode", "saasify", "ui", "customization"],
+    "authors": [
+        {"name": "Renish Siwakoti", "homepage": "https://github.com/Renish437"},
+        {"name": "Renish Siwakoti", "homepage": "https://github.com/Renish437", "role": "Maintainer"}
+    ],
+    "support": {
+        "issues": "https://github.com/Renish437/saasify-filament/issues",
+        "source": "https://github.com/Renish437/saasify-filament"
+    },
+    "require": {
+        "php": "^8.4",
+        "caresome/filament-auth-designer": "^3.1",
+        "filament/filament": "^5.10.2",
+        "illuminate/support": "^12.0 || ^13.0"
+    },
+
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.29",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Renish437\\Saasify\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {"Renish437\\Saasify\\Tests\\": "tests/"}
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Renish437\\Saasify\\SaasifyServiceProvider"]
+        }
+    },
+    "config": {"sort-packages": true},
+    "scripts": {
+        "post-autoload-dump": ["@php vendor/bin/testbench package:discover --ansi"],
+        "test": "@php vendor/bin/phpunit",
+        "format": "@php vendor/bin/pint",
+        "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G"
+    }
+}

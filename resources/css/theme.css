@@ -1,0 +1,498 @@
+/* Saasify / Saasify - SaaS-first native styling for Filament panels.
+   Scoped to panels that emit the .saasify-root marker. Filament owns behavior; this refines presentation. */
+:is(.fi-body, body):has(.saasify-root) {
+    --saasify-canvas: #f4f7fb; --saasify-canvas-base: #f4f7fb;
+    --saasify-surface: #f8fafc;
+    --saasify-subtle: #f8fafc;
+    --saasify-hover: #eef4ff;
+    --saasify-border: #e6eaf2;
+    --saasify-control-border: #d7deea;
+    --saasify-input-border: color-mix(in srgb, var(--saasify-control-border) 72%, var(--saasify-border));
+    --saasify-ink: #0f172a;
+    --saasify-muted: #64748b;
+    --saasify-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px rgba(15, 23, 42, .04);
+    --saasify-radius: 16px;
+    --saasify-workspace-radius: 22px;
+    --saasify-control-radius: 12px;
+    --saasify-control-height: 42px;
+    --saasify-row-padding: 14px;
+    --saasify-accent: var(--primary-600);
+    --saasify-accent-soft: color-mix(in srgb, var(--saasify-accent) 10%, var(--saasify-surface));
+    --saasify-sidebar-surface: var(--saasify-canvas);
+    --saasify-workspace-surface: color-mix(in srgb, var(--saasify-canvas) 55%, var(--saasify-surface));
+    --saasify-panel-surface: var(--saasify-surface);
+    --topbar-height: 4.5rem;
+    background: var(--saasify-canvas);
+    color: var(--saasify-ink);
+    font-size: 14px;
+    letter-spacing: -.005em;
+
+    & .fi-main-ctn { background: transparent; }
+    & .fi-main { padding-inline: clamp(1rem, 2.2vw, 2.5rem); }
+    & .fi-page { padding-block: 0; gap: 20px; }
+    & .fi-page-header-main-ctn { padding-block: 24px 18px; gap: 18px; }
+    & .fi-header { gap: 14px; align-items: flex-start; }
+    & .fi-header-heading { font-size: clamp(1.45rem, 1.9vw, 1.95rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; }
+    & .fi-header-subheading { font-size: 14px; color: var(--saasify-muted); max-width: 70ch; line-height: 1.6; }
+    & .fi-breadcrumbs { font-size: 12px; color: var(--saasify-muted); }
+
+    /* Topbar */
+    & .fi-topbar { background: color-mix(in srgb, var(--saasify-surface) 92%, transparent); backdrop-filter: blur(10px); box-shadow: none; border-bottom: 1px solid var(--saasify-border); padding-inline: 20px; gap: 12px; }
+    & .fi-topbar-start, & .fi-topbar-end { gap: 12px; }
+    & .fi-topbar-start .fi-logo { font-size: 15px; font-weight: 700; letter-spacing: -.03em; }
+
+    /* Sidebar */
+    & .fi-sidebar { background: var(--saasify-sidebar-surface); border-inline-end: 1px solid var(--saasify-border); }
+    & .fi-sidebar-header { border-bottom: 1px solid var(--saasify-border); background: transparent; box-shadow: none; }
+    & .fi-sidebar-nav { padding: 18px 14px; gap: 18px; }
+    & .fi-sidebar-nav-groups { margin-inline: 0; gap: 18px; }
+    & .fi-sidebar-group-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--saasify-muted); padding-inline: 10px; }
+    & .fi-sidebar-group-btn { padding-inline: 10px; }
+    & .fi-sidebar-group-items { gap: 4px; }
+    & .fi-sidebar-item-btn { min-height: 40px; border-radius: 10px; padding-inline: 10px; gap: 10px; transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
+    & .fi-sidebar-item-label { font-size: 13.5px; font-weight: 550; color: var(--saasify-muted); }
+    & .fi-sidebar-item-btn > .fi-icon { width: 18px; height: 18px; color: var(--saasify-muted); }
+    & .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover { background: var(--saasify-hover); }
+    & .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+    & .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover > .fi-icon { color: var(--saasify-ink); }
+    /* Active navigation item: filled accent pill (SaaS dashboard style) */
+    & .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+        background: var(--saasify-accent);
+        color: #ffffff;
+        outline: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 8px -6px color-mix(in srgb, var(--saasify-accent) 40%, transparent);
+    }
+    & .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+    & .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+    & .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-icon { color: #ffffff; font-weight: 650; }
+    & .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label { letter-spacing: -.01em; }
+    & .fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover { background: var(--saasify-accent); }
+
+    /* Surfaces / cards / tables */
+    & .fi-section, & .fi-ta-ctn, & .fi-wi-stats-overview-stat, & .fi-fo-repeater-item, & .fi-fo-builder-item { background: var(--saasify-panel-surface); border: 1px solid var(--saasify-border); box-shadow: var(--saasify-shadow); border-radius: var(--saasify-radius); --tw-ring-shadow: 0 0 #0000; }
+    & .fi-section.fi-section-not-contained { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+    & .fi-section-header { padding: 18px 20px; gap: 10px; }
+    & .fi-section-header-heading, & .fi-ta-header-heading { font-size: 15px; font-weight: 650; letter-spacing: -.02em; color: var(--saasify-ink); }
+    & .fi-section-header-description, & .fi-ta-header-description { color: var(--saasify-muted); font-size: 13px; line-height: 1.55; }
+    & .fi-section-content { padding: 20px; border-color: var(--saasify-border); }
+    & .fi-ta-header { padding: 18px 20px; gap: 12px; }
+    & .fi-ta-header-toolbar { padding: 14px 20px; background: color-mix(in srgb, var(--saasify-subtle) 70%, var(--saasify-surface)); border-block: 1px solid var(--saasify-border); gap: 10px; }
+    & .fi-ta-filters-above-content-ctn { background: var(--saasify-surface); border: 1px solid var(--saasify-border); border-radius: var(--saasify-radius); box-shadow: var(--saasify-shadow); padding: 14px 16px; }
+    & .fi-ta-filters-above-content-ctn .fi-fo-field-wrp-label { margin-bottom: 4px; }
+    & .fi-ta-table thead { background: color-mix(in srgb, var(--saasify-subtle) 85%, var(--saasify-surface)); }
+    & .fi-ta-header-cell { color: var(--saasify-muted); font-size: 12px; font-weight: 650; letter-spacing: .02em; text-transform: uppercase; border-block: 1px solid var(--saasify-border); padding-block: 12px; }
+    & .fi-ta-header-cell-label { color: var(--saasify-muted); font-size: 12px; font-weight: 650; }
+    & .fi-ta-cell { border-bottom: 1px solid var(--saasify-border); }
+    & .fi-ta-text:not(.fi-inline) { padding-block: var(--saasify-row-padding); }
+    & .fi-ta-row:last-child .fi-ta-cell { border-bottom: 0; }
+    & .fi-ta-row:hover, & .fi-ta-row:focus-within { background: color-mix(in srgb, var(--saasify-subtle) 70%, var(--saasify-surface)); }
+    & .fi-ta-text-item { font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    & .fi-ta-text-description { font-size: 12px; color: var(--saasify-muted); margin-top: 2px; }
+    & .fi-ta-content { border-color: var(--saasify-border); }
+    & .fi-ta-pagination { border-top: 1px solid var(--saasify-border); padding: 14px 20px; background: var(--saasify-surface); }
+    & .fi-ta-empty-state { padding-block: 48px; }
+
+    /* Form controls - SaaS feel */
+    & .fi-fo-field-label-content { font-size: 13px; font-weight: 600; color: var(--saasify-ink); letter-spacing: -.01em; }
+    & .fi-fo-field-helper-text { font-size: 12.5px; line-height: 1.55; color: var(--saasify-muted); margin-top: 6px; }
+    & .fi-input-wrp { border-radius: var(--saasify-control-radius); background: var(--saasify-surface); border-color: var(--saasify-input-border); box-shadow: inset 0 0 0 1px var(--saasify-input-border); --tw-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000; --tw-inset-shadow: 0 0 #0000; --tw-inset-ring-shadow: 0 0 #0000; filter: none; backdrop-filter: none; text-shadow: none; transition: background-color .15s ease; }
+    & .fi-input-wrp:not(.fi-disabled):hover { box-shadow: inset 0 0 0 1px var(--saasify-control-border); }
+    & .fi-input-wrp.fi-focused, & .fi-input-wrp:focus-within { box-shadow: inset 0 0 0 2px var(--saasify-accent); }
+    & .fi-input-wrp.fi-invalid { box-shadow: inset 0 0 0 2px var(--danger-500); }
+    & .fi-input-wrp.fi-invalid:focus-within { box-shadow: inset 0 0 0 2px var(--danger-500); }
+    & .fi-input-wrp.fi-disabled { background: var(--saasify-subtle); opacity: .8; }
+    & .fi-input, & .fi-select-input, & .fi-textarea { font-size: 14px; color: var(--saasify-ink); min-height: var(--saasify-control-height); text-align: start; }
+    & .fi-textarea { min-height: 110px; line-height: 1.6; }
+    & .fi-input::placeholder, & .fi-textarea::placeholder, & .fi-select-input::placeholder { color: var(--saasify-muted); opacity: .75; text-align: start; }
+    & .fi-input-wrp .fi-input:focus, & .fi-input-wrp .fi-input:focus-visible,
+    & .fi-input-wrp .fi-select-input:focus, & .fi-input-wrp .fi-select-input:focus-visible,
+    & .fi-input-wrp .fi-textarea:focus, & .fi-input-wrp .fi-textarea:focus-visible { outline: none; box-shadow: none; }
+    & .fi-checkbox-input, & .fi-radio-input { border-radius: 6px; border-color: var(--saasify-control-border); }
+    & .fi-toggle { border-radius: 999px; }
+
+    /* Buttons */
+    & .fi-btn { min-height: var(--saasify-control-height); border-radius: calc(var(--saasify-control-radius) - 1px); font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; box-shadow: none; transition: all .15s ease; }
+    /* Every transparent / outlined button (header actions, table actions, gray
+       buttons, import/export...) gets a solid surface, crisp 1px outline and a
+       subtle raised shadow by default — no blur. Gated elevation below can
+       flatten or lift these; link buttons stay link-like. */
+    & .fi-btn.fi-color-gray,
+    & .fi-btn.fi-outlined,
+    & .fi-ac-btn-action.fi-outlined,
+    & .fi-ac-btn-action,
+    & .fi-btn:not([class*="fi-color-"]):not(.fi-color-primary):not(.fi-link):not(.fi-icon-btn) { background: var(--saasify-surface); color: var(--saasify-ink); border: 1px solid var(--saasify-control-border); box-shadow: 0 1px 2px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .6); --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; }
+    & .fi-btn.fi-color-gray:hover,
+    & .fi-btn.fi-outlined:hover,
+    & .fi-ac-btn-action.fi-outlined:hover,
+    & .fi-ac-btn-action:hover,
+    & .fi-btn:not([class*="fi-color-"]):not(.fi-color-primary):not(.fi-link):not(.fi-icon-btn):hover { background: var(--saasify-hover); border-color: var(--saasify-control-border); box-shadow: 0 2px 4px rgba(15, 23, 42, .10), inset 0 1px 0 rgba(255, 255, 255, .6); }
+    & .fi-btn.fi-color-gray:active,
+    & .fi-btn.fi-outlined:active,
+    & .fi-ac-btn-action.fi-outlined:active,
+    & .fi-btn:not([class*="fi-color-"]):not(.fi-color-primary):not(.fi-link):not(.fi-icon-btn):active { box-shadow: 0 1px 1px rgba(15, 23, 42, .08); }
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn.fi-color-gray,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn.fi-outlined,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-ac-btn-action.fi-outlined,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-ac-btn-action,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn:not([class*="fi-color-"]):not(.fi-color-primary):not(.fi-link):not(.fi-icon-btn) { box-shadow: 0 1px 2px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .07); }
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn.fi-color-gray:hover,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn.fi-outlined:hover,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-ac-btn-action.fi-outlined:hover,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-ac-btn-action:hover,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn:not([class*="fi-color-"]):not(.fi-color-primary):not(.fi-link):not(.fi-icon-btn):hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .40), inset 0 1px 0 rgba(255, 255, 255, .07); }
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn.fi-color-gray:active,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn.fi-outlined:active,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-ac-btn-action.fi-outlined:active,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-ac-btn-action:active,
+    .dark:is(.fi-body, body):has(.saasify-root) & .fi-btn:not([class*="fi-color-"]):not(.fi-color-primary):not(.fi-link):not(.fi-icon-btn):active { box-shadow: 0 1px 1px rgba(0, 0, 0, .18); }
+    & .fi-icon-btn { min-width: 34px; min-height: 34px; border-radius: 10px; }
+
+    /* Accent/main (colored, filled) buttons: keep icons readable in light mode */
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *),
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *),
+    html:not(.dark) & .fi-ac-btn-action[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link) {
+        --fi-btn-color: #fff;
+        color: #fff !important;
+    }
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-label,
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-icon,
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-icon,
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg,
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-label,
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-icon,
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-icon,
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link) svg {
+        color: #fff !important;
+        opacity: 1;
+    }
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg,
+    html:not(.dark) & .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg *,
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg,
+    html:not(.dark) & .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link) svg * {
+        stroke: #fff !important;
+        color: #fff !important;
+    }
+
+    /* Badges / tabs / dropdowns / modals */
+    & .fi-badge { border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: .01em; --tw-ring-shadow: 0 0 #0000; }
+    & .fi-tabs { border-radius: 12px; background: var(--saasify-subtle); border: 1px solid var(--saasify-border); box-shadow: none; padding: 4px; gap: 4px; }
+    & .fi-tabs-item { border-radius: 9px; font-size: 13px; font-weight: 550; color: var(--saasify-muted); min-height: 34px; }
+    & .fi-tabs-item.fi-active { background: var(--saasify-surface); color: var(--saasify-ink); box-shadow: 0 1px 2px rgba(15,23,42,.06); outline: 1px solid var(--saasify-border); }
+    & .fi-dropdown-panel, & .fi-modal-window { border-radius: var(--saasify-radius); background: var(--saasify-panel-surface); border: 1px solid var(--saasify-border); box-shadow: 0 20px 60px rgba(15,23,42,.14); --tw-ring-shadow: 0 0 #0000; }
+body:has(.saasify-root) .fi-dropdown-panel, body:has(.saasify-root) .fi-modal-window { border-radius: var(--saasify-radius); background: var(--saasify-panel-surface); border: 1px solid var(--saasify-border); box-shadow: 0 20px 60px rgba(15,23,42,.14); --tw-ring-shadow: 0 0 #0000; max-width: calc(100vw - 16px); }
+html:not(.dark) body:has(.saasify-root) .fi-dropdown-panel, html:not(.dark) body:has(.saasify-root) .fi-modal-window { background: #ffffff !important; border: 1px solid rgba(15,23,42,.12) !important; box-shadow: 0 24px 64px rgba(15,23,42,.18) !important; }
+    & .fi-dropdown-list { padding: 6px; }
+    & .fi-dropdown-list-item { border-radius: 10px; font-size: 14px; }
+    & .fi-modal-header { padding: 22px 24px; }
+    & .fi-modal-heading { font-size: 18px; letter-spacing: -.03em; font-weight: 650; }
+    & .fi-modal-footer { background: var(--saasify-subtle); border-top: 1px solid var(--saasify-border); padding: 16px 24px; }
+
+    /* Stats / widgets */
+    & .fi-wi-stats-overview-stat { padding: 20px 22px; overflow: hidden; }
+    & .fi-wi-stats-overview-stat-value { font-size: clamp(24px, 2vw, 32px); letter-spacing: -.04em; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    & .fi-wi-stats-overview-stat-label { color: var(--saasify-muted); font-size: 13px; font-weight: 550; }
+    & .fi-wi-stats-overview-stat-description { font-size: 12px; line-height: 1.5; }
+    & .fi-global-search-field .fi-input-wrp { background: var(--saasify-subtle); border-color: transparent; box-shadow: inset 0 0 0 1px var(--saasify-input-border); min-height: 40px; }
+    & .fi-global-search-field .fi-input-wrp:focus-within { box-shadow: inset 0 0 0 2px var(--saasify-accent); }
+
+    /* Shell helpers */
+    & .saasify-context { display: inline-flex; align-items: center; gap: 14px; font-size: 13px; color: var(--saasify-muted); }
+    & .saasify-header-shell { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--saasify-sidebar-surface) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--saasify-border); }
+
+    /* Topbar customization (Appearance → Topbar) */
+    &:has(> .saasify-root[data-topbar_style="default"]) .saasify-header-shell { background: color-mix(in srgb, var(--saasify-surface) 92%, transparent); backdrop-filter: blur(10px); }
+    &:has(> .saasify-root[data-topbar_style="solid"]) .saasify-header-shell { background: var(--saasify-panel-surface); backdrop-filter: none; }
+    &:has(> .saasify-root[data-topbar_style="glass"]) .saasify-header-shell { background: color-mix(in srgb, var(--saasify-canvas) 70%, transparent); backdrop-filter: blur(18px) saturate(1.25); }
+    &:has(> .saasify-root[data-topbar_style="flat"]) .saasify-header-shell { background: transparent; backdrop-filter: none; border-bottom-color: transparent; }
+    &:has(> .saasify-root[data-topbar_sticky="off"]) .saasify-header-shell { position: static; }
+    &:has(> .saasify-root[data-topbar_title="off"]) .saasify-topbar-location { display: none; }
+
+    /* Dropdowns (user/profile menu, actions) above the sticky header, sidebar and page sections */
+    & .fi-dropdown-panel { z-index: 80; }
+
+
+    /* Navigation group heading icons can be switched off entirely */
+    &:has(> .saasify-root[data-group_icons="hide"]) .saasify-nav-group-btn > .saasify-nav-group-icon { display: none; }
+    &:has(> .saasify-root[data-group_icons="hide"]) .fi-sidebar-group.saasify-nav-group > .saasify-nav-group-btn { padding-inline-start: 8px; }
+    & .saasify-topbar-location { display: flex; align-items: center; gap: 14px; min-width: 0; font-size: 13px; }
+    & .saasify-topbar-location strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    & .saasify-topbar-workspace { color: var(--saasify-muted); max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & .saasify-topbar-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+    & .saasify-sidebar-brand { display: flex; align-items: center; justify-content: space-between; height: var(--topbar-height); padding: 0 16px; }
+    & .saasify-brand-link { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    & .saasify-brand-symbol { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--saasify-accent); color: #fff; flex-shrink: 0; }
+    & .saasify-brand-symbol svg { width: 18px; height: 18px; }
+    & .saasify-sidebar-caption { padding: 18px 18px 0; color: var(--saasify-muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    & .saasify-sidebar-search, & .saasify-sidebar-workspace { padding: 14px 12px 0; }
+    & .saasify-sidebar-search { display: flex; flex-direction: column; align-items: center; }
+    & .saasify-sidebar-search .fi-global-search-ctn { margin-inline: 0; width: 100%; }
+    & .saasify-sidebar-search .fi-global-search { width: 100%; }
+    & .saasify-sidebar-account { margin-top: auto; padding: 12px; border-top: 1px solid var(--saasify-border); background: transparent; }
+    & .saasify-profile-card { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--saasify-border); background: var(--saasify-surface); border-radius: 12px; cursor: pointer; text-align: start; box-shadow: var(--saasify-shadow); }
+    & .saasify-profile-card:hover { background: var(--saasify-subtle); }
+    & .saasify-profile-card .fi-avatar { width: 32px; height: 32px; border-radius: 9px; }
+    & .saasify-profile-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    & .saasify-profile-card-text strong { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & .saasify-profile-card-text > span { font-size: 11px; color: var(--saasify-muted); }
+    & .saasify-eyebrow { color: var(--saasify-muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+/* teleported panels */
+body:has(.saasify-root) .fi-dropdown-panel .saasify-eyebrow, .fi-dropdown-panel .saasify-eyebrow { color: var(--saasify-muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    & .saasify-description { color: var(--saasify-muted); font-size: 14px; line-height: 1.7; max-width: 70ch; }
+    & .saasify-page-intro { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    & .saasify-page-intro h2 { font-size: clamp(22px, 2vw, 30px); line-height: 1.2; font-weight: 700; letter-spacing: -.04em; margin-block: 6px; }
+    & .saasify-intro-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    & .saasify-frame { background: var(--saasify-panel-surface); border: 1px solid var(--saasify-border); border-radius: var(--saasify-radius); box-shadow: var(--saasify-shadow); }
+    & .saasify-frame-header { padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--saasify-border); }
+    & .saasify-frame-content { padding: 20px; }
+    & .saasify-frame-footer { padding: 14px 20px; border-top: 1px solid var(--saasify-border); background: var(--saasify-subtle); border-radius: 0 0 var(--saasify-radius) var(--saasify-radius); }
+    & .saasify-muted { color: var(--saasify-muted); font-size: 12.5px; }
+
+    /* Auth */
+    & .saasify-auth-aside { display: none; }
+    & .fi-simple-layout { background: var(--saasify-canvas); }
+    & .fi-simple-main { background: var(--saasify-surface); box-shadow: var(--saasify-shadow); border: 1px solid var(--saasify-border); border-radius: 20px; padding: 36px; }
+    & .fi-simple-header { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+    & .fi-simple-header-subheading { text-align: center !important; width: 100% !important; }
+    & .fi-simple-header-heading { font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
+    & .fi-simple-header-subheading { color: var(--saasify-muted); font-size: 14px; line-height: 1.7; }
+
+    & :focus-visible { outline: 2px solid var(--saasify-accent); outline-offset: 2px; }
+}
+
+.dark :is(.fi-body, body):has(.saasify-root) {
+    --saasify-canvas: #0b1220; --saasify-canvas-base: #0b1220; --saasify-surface: #121b2e; --saasify-subtle: #172338; --saasify-hover: #1d2b42;
+    --saasify-border: #243247; --saasify-control-border: #33465f; --saasify-ink: #e6edf7; --saasify-muted: #94a3b8; --saasify-accent: var(--primary-400);
+    --saasify-shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px rgba(0,0,0,.22);
+}
+
+@media (min-width: 1024px) {
+    :is(.fi-body, body):has(.saasify-root) {
+        --saasify-rail-width: var(--sidebar-collapsed-width, 5rem);
+        &:has(.saasify-sidebar.fi-sidebar-open) { --saasify-rail-width: var(--sidebar-width, 17.5rem); }
+        & .saasify-sidebar-component { width: var(--saasify-rail-width); flex-shrink: 0; }
+        & .saasify-sidebar { position: fixed; top: 0; height: 100dvh; z-index: 40; }
+        & .saasify-header-shell { margin-inline-start: var(--saasify-rail-width); }
+        & .fi-main-ctn { padding: 14px 14px 14px 0; }
+        & .fi-main { background: var(--saasify-workspace-surface); border: 1px solid var(--saasify-border); border-radius: var(--saasify-workspace-radius); min-height: calc(100dvh - var(--saasify-header-height, var(--topbar-height)) - 32px); box-shadow: var(--saasify-shadow); }
+        & .saasify-auth-aside { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(32px, 5vw, 72px); border: 1px solid var(--saasify-border); border-radius: var(--saasify-workspace-radius); background: radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--saasify-accent) 10%, transparent), transparent 60%), var(--saasify-surface); }
+        & .fi-simple-layout:has(.saasify-auth-aside) { display: grid; grid-template-columns: minmax(320px, 42%) minmax(0, 1fr); padding: 18px; gap: 18px; align-items: stretch; }
+        & .saasify-auth-story h2 { font-size: clamp(30px, 3.2vw, 48px); line-height: 1.12; letter-spacing: -.05em; font-weight: 650; max-width: 14ch; margin-block: 18px; }
+        & .saasify-auth-story p { color: var(--saasify-muted); font-size: 15px; line-height: 1.8; max-width: 40ch; }
+    }
+    [dir="rtl"] :is(.fi-body, body):has(.saasify-root) .fi-main-ctn { padding: 14px 0 14px 14px; }
+}
+@media (max-width: 1023px) {
+    :is(.fi-body, body):has(.saasify-root) {
+        & .saasify-topbar-location { display: none; }
+    }
+}
+@media (max-width: 639px) {
+    :is(.fi-body, body):has(.saasify-root) {
+        & .fi-topbar { padding-inline: 14px; }
+        & .fi-page-header-main-ctn { padding-block: 18px 14px; }
+        & .fi-section-header, & .fi-section-content, & .saasify-frame-header, & .saasify-frame-content { padding: 16px; }
+        & .fi-simple-main { padding: 24px; margin-block: 24px; }
+        & .fi-input, & .fi-select-input, & .fi-textarea { font-size: 16px; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.fi-body, body):has(.saasify-root) *, :is(.fi-body, body):has(.saasify-root) *::before, :is(.fi-body, body):has(.saasify-root) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Added SaaS shell refinements */
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.35); z-index: 39; }
+@media (min-width: 1024px) { :is(.fi-body, body):has(.saasify-root) .saasify-sidebar-overlay { display: none !important; } }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-toggle, :is(.fi-body, body):has(.saasify-root) .saasify-topbar-menu { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--saasify-border); border-radius: 10px; background: var(--saasify-surface); color: var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-toggle:hover, :is(.fi-body, body):has(.saasify-root) .saasify-topbar-menu:hover { color: var(--saasify-ink); background: var(--saasify-subtle); }
+:is(.fi-body, body):has(.saasify-root) .saasify-toggle-icon, :is(.fi-body, body):has(.saasify-root) .saasify-topbar-menu svg { width: 18px; height: 18px; }
+@media (min-width: 1024px) {
+  :is(.fi-body, body):has(.saasify-root) .saasify-topbar-menu-mobile { display: none; }
+}
+@media (max-width: 1023px) {
+  :is(.fi-body, body):has(.saasify-root) .saasify-topbar-menu-desktop { display: none; }
+}
+
+/* Sidebar rail (bottom collapse control) */
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar { display: flex; flex-direction: column; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-rail { padding: 8px 10px 0; margin-top: auto; border-top: 1px solid var(--saasify-border); }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-rail-icon { display: inline-flex; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-rail-icon svg { width: 16px; height: 16px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-rail-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; width: 34px; height: 34px; padding: 0; margin: 0 auto 10px; border: 1px solid var(--saasify-border); border-radius: 10px; background: var(--saasify-surface); color: var(--saasify-muted); transition: background .15s ease, color .15s ease; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-toggle:hover { background: var(--saasify-subtle); color: var(--saasify-ink); }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-toggle .saasify-sidebar-rail-icon { display: inline-flex; color: inherit; }
+
+/* Collapse button on its own row directly below the brand: full-width ghost row
+   aligned with the nav items, collapsing to a centred icon in the narrow rail. */
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-rail-top { margin-top: 0; padding: 2px 10px 8px; border-top: 0; border-bottom: 1px solid var(--saasify-border); }
+
+/* Labelled variant: a full-width ghost row aligned with the nav items, which
+   folds down to a centred icon once the sidebar is collapsed. */
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-toggle.saasify-sidebar-toggle-labeled { width: 100%; height: 34px; margin: 0; padding: 0; justify-content: flex-start; gap: 10px; border: 0; border-radius: 10px; background: transparent; font-size: 12.5px; font-weight: 600; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-toggle.saasify-sidebar-toggle-labeled:hover { background: var(--saasify-subtle); color: var(--saasify-ink); }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-toggle.saasify-sidebar-toggle-labeled.saasify-toggle-collapsed { justify-content: center; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-toggle-labeled .saasify-sidebar-rail-label { font-size: 12.5px; font-weight: 600; }
+
+/* Topbar search slot */
+:is(.fi-body, body):has(.saasify-root) .saasify-topbar-search-slot { flex: 1 1 420px; max-width: 520px; min-width: 0; display: flex; align-items: center; margin-inline-start: 14px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-topbar-search-slot .fi-global-search { width: 100%; }
+:is(.fi-body, body):has(.saasify-root) .saasify-topbar-search-slot .fi-global-search-field { width: 100%; }
+@media (max-width: 1023px) { :is(.fi-body, body):has(.saasify-root) .saasify-topbar-search-slot { display: none; } }
+
+/* Group + child navigation refinements */
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-group-btn { gap: 10px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-group-icon { width: 18px; height: 18px; color: var(--saasify-muted); flex-shrink: 0; }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-group.saasify-nav-group > .saasify-nav-group-btn { text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; font-weight: 700; color: var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-item-child > .saasify-nav-item-btn { padding-inline-start: 12px; min-height: 34px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-item-child-icon { width: 16px; height: 16px; color: var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-item-child.fi-active > .saasify-nav-item-btn .saasify-nav-item-child-icon { color: var(--saasify-accent); }
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-item-child > .saasify-nav-item-btn .saasify-nav-item-label { font-size: 12.5px; }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-sub-group-items { position: relative; padding-inline-start: 10px; }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-sub-group-items::before { content: ''; position: absolute; inset-block: 4px; inset-inline-start: 19px; width: 1px; background: var(--saasify-border); }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-sub-group-items .saasify-nav-item-btn { position: relative; }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-sub-group-items .saasify-nav-item-btn::before { content: ''; position: absolute; inset-inline-start: 9px; top: 50%; width: 10px; height: 1px; background: var(--saasify-border); }
+/* Filament's grouped-item marker (used when a grouped item has no icon) follows the palette */
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item-grouped-border-part,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item-grouped-border-part-not-first,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item-grouped-border-part-not-last { background-color: var(--saasify-border) !important; }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-grouped-border > .fi-sidebar-item-grouped-border-part { background-color: var(--saasify-accent) !important; }
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-sub-group-items .fi-sidebar-item-grouped-border { display: none; }
+:is(.fi-body, body):has(.saasify-root) .saasify-topbar-spacer { flex: 1 1 auto; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar:not(.fi-sidebar-open) .saasify-brand-name, :is(.fi-body, body):has(.saasify-root) .saasify-sidebar:not(.fi-sidebar-open) .saasify-sidebar-caption { display: none; }
+:is(.fi-body, body):has(.saasify-root) .saasify-profile-chevron { width: 16px; height: 16px; color: var(--saasify-muted); flex-shrink: 0; }
+/* profile menu panel sizing handled by width + content; avoid forcing all panels */
+:is(.fi-body, body):has(.saasify-root) .saasify-profile-menu-heading, .fi-dropdown-panel .saasify-profile-menu-heading { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 12px; border-bottom: 1px solid var(--saasify-border); }
+:is(.fi-body, body):has(.saasify-root) .saasify-profile-appearance, .fi-dropdown-panel .saasify-profile-appearance { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px; border-block: 1px solid var(--saasify-border); color: var(--saasify-muted); font-size: 12px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner-region { display: flex; flex-direction: column; gap: 8px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner { --saasify-band-color: var(--info-600); display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--saasify-band-color) 20%, var(--saasify-border)); border-inline-start: 4px solid var(--saasify-band-color); border-radius: 12px; background: color-mix(in srgb, var(--saasify-band-color) 6%, var(--saasify-surface)); }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner[data-tone="warning"] { --saasify-band-color: var(--warning-600); }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner[data-tone="danger"] { --saasify-band-color: var(--danger-600); }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner[data-tone="success"] { --saasify-band-color: var(--success-600); }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner[data-tone="announcement"] { --saasify-band-color: var(--saasify-accent); }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--saasify-band-color); background: color-mix(in srgb, var(--saasify-band-color) 10%, var(--saasify-surface)); flex-shrink: 0; }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner-copy { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 13px; line-height: 1.5; }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner-copy > strong { font-weight: 650; }
+:is(.fi-body, body):has(.saasify-root) .saasify-banner-copy > span { color: var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .saasify-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 12px; gap:10px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-empty-icon { width:28px; height:28px; color: var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .saasify-empty h3 { font-size:15px; font-weight:650; }
+:is(.fi-body, body):has(.saasify-root) .saasify-empty p { font-size:13px; color: var(--saasify-muted); max-width:36ch; line-height:1.6; }
+:is(.fi-body, body):has(.saasify-root) .saasify-studio, :is(.fi-body, body):has(.saasify-root) .saasify-studio-surface, :is(.fi-body, body):has(.saasify-root) .saasify-form-stack { display:flex; flex-direction:column; gap:20px; min-width:0; }
+:is(.fi-body, body):has(.saasify-root) .saasify-studio-tabs { display:flex; gap:18px; border-bottom:1px solid var(--saasify-border); overflow-x:auto; }
+:is(.fi-body, body):has(.saasify-root) .saasify-studio-tab { font-size:13px; white-space:nowrap; padding:0 2px 12px; border-bottom:2px solid transparent; color:var(--saasify-muted); cursor:pointer; }
+:is(.fi-body, body):has(.saasify-root) .saasify-studio-tab.saasify-selected { color:var(--saasify-ink); border-color:var(--saasify-accent); font-weight:650; }
+:is(.fi-body, body):has(.saasify-root) .saasify-summary-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--saasify-panel-surface); border:1px solid var(--saasify-border); border-radius:var(--saasify-radius); padding-block:16px; box-shadow:var(--saasify-shadow); }
+:is(.fi-body, body):has(.saasify-root) .saasify-summary-strip > div { padding:0 18px; display:flex; flex-direction:column; gap:4px; border-inline-end:1px solid var(--saasify-border); }
+:is(.fi-body, body):has(.saasify-root) .saasify-summary-strip > div:last-child { border:0; }
+:is(.fi-body, body):has(.saasify-root) .saasify-summary-strip span { font-size:12px; color:var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .saasify-summary-strip strong { font-size:26px; letter-spacing:-.04em; font-weight:700; }
+:is(.fi-body, body):has(.saasify-root) .saasify-summary-strip small { color:var(--saasify-muted); font-size:12px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-form-layout { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(0,2fr); gap:32px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-record-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(240px,.8fr); gap:20px; align-items:start; }
+:is(.fi-body, body):has(.saasify-root) .saasify-foundation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-component-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+@media (max-width: 1023px) { :is(.fi-body, body):has(.saasify-root) .saasify-form-layout, :is(.fi-body, body):has(.saasify-root) .saasify-record-layout, :is(.fi-body, body):has(.saasify-root) .saasify-foundation-grid { grid-template-columns:1fr; } :is(.fi-body, body):has(.saasify-root) .saasify-form-guide { display:none; } }
+@media (max-width: 639px) { :is(.fi-body, body):has(.saasify-root) .saasify-summary-strip { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:16px; } :is(.fi-body, body):has(.saasify-root) .saasify-summary-strip > div:nth-child(2){ border:0; } }
+
+/* Sidebar footer stack: keep collapse + account + hook together at bottom */
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-stack { margin-top: auto; display: flex; flex-direction: column; flex-shrink: 0; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-stack .saasify-sidebar-rail { margin-top: 0; padding: 8px 10px 10px; }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-stack .saasify-sidebar-account { margin-top: 0; border-top: 1px solid var(--saasify-border); }
+:is(.fi-body, body):has(.saasify-root) .saasify-sidebar-footer-stack .saasify-sidebar-rail + .saasify-sidebar-account { border-top: 0; }
+
+/* Topbar top navigation (when layout=topbar) */
+:is(.fi-body, body):has(.saasify-root) .saasify-topbar-nav-link:hover { background: var(--saasify-subtle); }
+
+/* Hide sidebar scrollbar (Saasify only) */
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-nav,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-nav-groups {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar::-webkit-scrollbar,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-nav::-webkit-scrollbar,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-nav-groups::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Ensure sidebar item icons (including sub-items) are visible and sized */
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item-btn .fi-sidebar-item-icon,
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-item-btn .saasify-nav-item-icon,
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item-btn .fi-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+:is(.fi-body, body):has(.saasify-root) .fi-sidebar-item-btn .fi-sidebar-item-icon svg,
+:is(.fi-body, body):has(.saasify-root) .saasify-nav-item-btn .saasify-nav-item-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* User avatar (e.g. admin initials) matches selected theme/accent in Saasify */
+:is(.fi-body, body):has(.saasify-root) .fi-avatar,
+:is(.fi-body, body):has(.saasify-root) .fi-user-avatar,
+:is(.fi-body, body):has(.saasify-root) .saasify-profile-card .fi-avatar,
+:is(.fi-body, body):has(.saasify-root) .saasify-mobile-profile .fi-avatar {
+  display: inline-grid;
+  place-items: center;
+  background: var(--primary-600, var(--saasify-accent, #2563eb)) !important;
+  background-color: var(--primary-600, var(--saasify-accent, #2563eb)) !important;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+/* Fallback/global: colored filled action buttons in light mode (including portaled/modal actions) */
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *),
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) {
+  color: #fff !important;
+}
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-label,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-icon,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-icon,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-label,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-btn-icon,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) .fi-icon,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg *,
+html:not(.dark) body:has(.saasify-root) .fi-btn[class*="fi-btn-color-"]:not(.fi-color-gray):not(.fi-outlined):not(.fi-link):not(.fi-fo-toggle-buttons *):not(.fi-btn-group *) svg * {
+  color: #fff !important;
+  stroke: #fff !important;
+  opacity: 1;
+}
+
+/* Auth designer pages (caresome layout) inherit the customizer palette,
+   accent, radius and surface so login/register colors actually reflect. */
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout { background: var(--saasify-canvas); color: var(--saasify-ink); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-auth-content-section { background: transparent; }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-auth-card,
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-section { background: var(--saasify-surface); border: 1px solid var(--saasify-border); border-radius: var(--saasify-workspace-radius); box-shadow: var(--saasify-shadow); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-simple-header-heading { color: var(--saasify-ink); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-simple-header-subheading { color: var(--saasify-muted); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-ac-btn-action.fi-color-primary,
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-btn.fi-color-primary { background: var(--saasify-accent); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-link { color: var(--saasify-accent); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout.no-media .fi-auth-content-section { background: var(--saasify-surface); border: 1px solid var(--saasify-border); border-radius: var(--saasify-workspace-radius); box-shadow: var(--saasify-shadow); padding: clamp(24px, 4vw, 40px); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout.media-cover .fi-auth-media-overlay { background: linear-gradient(180deg, color-mix(in srgb, var(--saasify-accent) 18%, transparent), color-mix(in srgb, var(--saasify-canvas) 55%, transparent)); }
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-auth-form-container,
+:is(.fi-body, body):has(.saasify-root) .fi-auth-layout .fi-auth-card { max-width: 28rem; margin-inline: auto; }
+
+/* Dark mode: top header matches the (darker) sidebar colour instead of the lighter surface */
+.dark :is(.fi-body, body):has(.saasify-root) .fi-topbar,
+.dark :is(.fi-body, body):has(.saasify-root) .saasify-header-shell {
+    --saasify-sidebar-surface: var(--saasify-canvas);
+    background: color-mix(in srgb, var(--saasify-sidebar-surface) 94%, transparent);
+    border-bottom-color: var(--saasify-border);
+}
+.dark :is(.fi-body, body):has(.saasify-root) .fi-topbar .fi-logo,
+.dark :is(.fi-body, body):has(.saasify-root) .saasify-header-shell .fi-logo { color: var(--saasify-ink); }
+
+.fi-simple-header { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+.fi-simple-header-subheading { text-align: center !important; width: 100% !important; }

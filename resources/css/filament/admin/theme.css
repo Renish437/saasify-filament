@@ -1,0 +1,335 @@
+
+
+
+.saasify-sidebar {
+    --saasify-sidebar-width: 14rem;
+    --saasify-sidebar-collapsed-width: var(--sidebar-collapsed-width, 5rem);
+    --saasify-header-height: var(--topbar-height, 4.25rem);
+
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR BRAND
+========================================= */
+
+.saasify-sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: var(--saasify-header-height);
+    padding-inline: 1rem;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.saasify-brand-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
+
+.saasify-brand-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+}
+
+.saasify-brand-symbol svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* =========================================
+   SIDEBAR TOGGLE
+========================================= */
+
+.saasify-sidebar-toggle {
+    position: absolute;
+    top: calc((var(--saasify-header-height) - 1.75rem) / 2);
+    inset-inline-end: -0.875rem;
+    z-index: 50;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 1.75rem;
+    height: 1.75rem;
+
+    padding: 0;
+    border-radius: 9999px;
+
+    background: #fff;
+    color: rgb(107 114 128);
+
+    border: 1px solid rgb(229 231 235);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.saasify-sidebar-toggle:hover {
+    background: rgb(249 250 251);
+    color: rgb(17 24 39);
+}
+
+.dark .saasify-sidebar-toggle {
+    background: rgb(31 41 55);
+    border-color: rgb(55 65 81);
+    color: rgb(156 163 175);
+}
+
+.saasify-toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.saasify-toggle-icon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* =========================================
+   SIDEBAR OVERLAY
+========================================= */
+
+.saasify-sidebar-overlay {
+    display: none;
+}
+
+/* =========================================
+   DESKTOP SIDEBAR
+========================================= */
+
+@media (min-width: 1024px) {
+
+    .saasify-sidebar {
+        /* Keep the visible rail the same width the layout reserves. */
+        --saasify-sidebar-width: var(--sidebar-width, 17rem);
+
+        width: var(--saasify-sidebar-width);
+        min-width: var(--saasify-sidebar-width);
+        overflow: visible;
+
+        transition:
+            width 0.2s ease,
+            min-width 0.2s ease;
+    }
+
+    /* Collapsed width */
+
+    .saasify-sidebar:not(.fi-sidebar-open) {
+        width: var(--saasify-sidebar-collapsed-width);
+        min-width: var(--saasify-sidebar-collapsed-width);
+    }
+
+    /* Brand */
+
+    .saasify-sidebar:not(.fi-sidebar-open) .saasify-sidebar-brand {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .saasify-sidebar:not(.fi-sidebar-open) .saasify-brand-link {
+        flex: none;
+        width: 100%;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .saasify-sidebar:not(.fi-sidebar-open) .saasify-brand-symbol {
+        margin-inline: auto;
+    }
+
+    /* Navigation container */
+
+    .saasify-sidebar .fi-sidebar-nav {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* Center navigation buttons */
+
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav {
+        padding-inline: 0;
+    }
+
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav-groups {
+        width: 100%;
+        max-width: 2.5rem;
+        margin-inline: auto;
+    }
+
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-item {
+        width: 100%;
+    }
+
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-btn,
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-group-dropdown-trigger-btn {
+        justify-content: center;
+        padding-inline: 0;
+        gap: 0;
+    }
+
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-icon {
+        margin-inline: auto;
+        flex-shrink: 0;
+    }
+
+    /* Hide labels before Alpine applies the collapsed state. */
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-label,
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-badge-ctn,
+    .fi-body .saasify-sidebar:not(.fi-sidebar-open) .fi-sidebar-group-btn {
+        display: none;
+    }
+
+    /* Hide mobile close button */
+
+    .saasify-sidebar-mobile-close {
+        display: none !important;
+    }
+
+    /* Hide default Filament sidebar toggles */
+
+    .fi-topbar-open-collapse-sidebar-btn,
+    .fi-topbar-close-collapse-sidebar-btn,
+    .fi-topbar-open-sidebar-btn,
+    .fi-topbar-close-sidebar-btn {
+        display: none !important;
+    }
+}
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+@media (max-width: 1023.98px) {
+
+    .saasify-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+
+        z-index: 40;
+
+        width: min(var(--saasify-sidebar-width), 85vw);
+        min-width: 0;
+
+        transform: translateX(-100%);
+
+        transition: transform 0.2s ease;
+
+        overflow-x: hidden;
+    }
+
+    /* RTL support */
+
+    [dir="rtl"] .saasify-sidebar {
+        transform: translateX(100%);
+    }
+
+    /* Open sidebar */
+
+    .saasify-sidebar.fi-sidebar-open {
+        transform: translateX(0);
+    }
+
+    /* Overlay */
+
+    .saasify-sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        z-index: 30;
+
+        background: rgb(0 0 0 / 0.5);
+    }
+
+    /* Hide desktop toggle */
+
+    .saasify-sidebar-toggle {
+        display: none;
+    }
+}
+
+/* =========================================
+   MOBILE CLOSE BUTTON
+========================================= */
+
+.saasify-sidebar-mobile-close {
+    display: none !important;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.saasify-topbar {
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+
+    height: var(--topbar-height, 4.25rem);
+    padding-inline: 1rem;
+
+    box-sizing: border-box;
+}
+
+.saasify-topbar-spacer {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Mobile menu button */
+
+.saasify-topbar-menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 2.25rem;
+    height: 2.25rem;
+
+    padding: 0;
+    border-radius: 0.5rem;
+
+    color: var(--saasify-muted, rgb(88 106 130));
+
+    cursor: pointer;
+}
+
+.saasify-topbar-menu:hover {
+    background: var(--saasify-subtle, rgb(248 250 253));
+    color: var(--saasify-ink, rgb(24 36 56));
+}
+
+.saasify-topbar-menu .fi-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* =========================================
+   OPTIONAL: PREVENT HORIZONTAL OVERFLOW
+========================================= */
+
+.saasify-sidebar,
+.saasify-sidebar * {
+    box-sizing: border-box;
+}
+
