@@ -92,6 +92,38 @@ Run `filament:assets` after package upgrades and during deployment.
 
 There is no Node or Vite build in this package. CSS is plain CSS registered with Filament (`theme`, `customization`, `admin-theme`). Your application copies it with `filament:assets`. If you already use a Vite theme, see the [custom-theme setup](https://github.com/Renish437/saasify-filament/blob/main/docs/installation.md#existing-vite-themes) in the hosted docs.
 
+### Publishing from the service provider
+
+`SaasifyServiceProvider` registers publish tags. Use them when you need saved appearance settings or record import and export.
+
+| Tag | Command | What it publishes | When you need it |
+| --- | --- | --- | --- |
+| `saasify-migrations` | `php artisan vendor:publish --tag=saasify-migrations` | All 5 migration files below into `database/migrations/` | Recommended for most installs. Use for `->customizer()` preferences and `->dataTransfer()` import/export. |
+| `saasify-theme-migrations` | `php artisan vendor:publish --tag=saasify-theme-migrations` | Same 5 migration files | Older alias. The provider registers the same files under both tags. Use one tag only, never both. |
+
+After publishing, run the migrations:
+
+```shell
+php artisan vendor:publish --tag=saasify-migrations
+php artisan migrate
+```
+
+Files published (in order):
+
+| Migration file | Creates |
+| --- | --- |
+| `2026_11_14_000000_create_saasify_theme_preferences_table.php` | `saasify_theme_preferences` — saved appearance settings per panel, guard and user. |
+| `2026_11_15_000000_create_saasify_data_transfer_settings_table.php` | `saasify_data_transfer_settings` and `saasify_data_transfer_resources` — data transfer settings and which resources allow import/export. |
+| `2026_11_16_000001_create_exports_table.php` | `exports` — export job history. |
+| `2026_11_16_000002_create_imports_table.php` | `imports` — import job history. |
+| `2026_11_16_000003_create_failed_import_rows_table.php` | `failed_import_rows` — rows that failed during import. |
+
+Notes:
+
+- CSS is **not** published with `vendor:publish`. Filament registers it and `php artisan filament:assets` copies it. See [Upgrades and asset publishing](#upgrades-and-asset-publishing).
+- Views and translations load from the package with namespace `saasify`. The provider has no `config` or `views` publish tag.
+- If you do not use saved preferences or data transfer, you do not need to publish or run these migrations. The theme shell, styling and studio work without tables.
+
 ## Plugin options
 
 All option methods accept a string value or a closure that returns a value at request time. Invalid string values fail fast.

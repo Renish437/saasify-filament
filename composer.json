@@ -1,6 +1,6 @@
 {
     "name": "renish437/saasify-filament",
-    "description": "Saasify for Filament 5 — a polished light and dark admin theme with a full-height shell, inset workspace, personal appearance customizer, split auth pages, component studio, and import/export data transfer tools for Laravel.",
+    "description": "Saasify for Filament — a polished light and dark admin theme with a full-height shell, inset workspace, personal appearance customizer, split auth pages, component studio, and import/export data transfer tools for Laravel.",
     "type": "library",
     "license": "MIT",
     "homepage": "https://github.com/Renish437/saasify-filament",
